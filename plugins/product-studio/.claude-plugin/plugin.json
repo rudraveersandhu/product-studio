@@ -1,0 +1,20 @@
+{
+  "name": "product-studio",
+  "version": "1.1.1",
+  "description": "Evidence-led digital product discovery, strategy, design, monetization, validation and PRD workflow with approval gates.",
+  "author": {
+    "name": "Rudraveer Singh Sandhu"
+  },
+  "license": "MIT",
+  "displayName": "Product Studio",
+  "keywords": [
+    "product-management",
+    "product-discovery",
+    "prd",
+    "planning",
+    "mobile",
+    "saas",
+    "ai"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

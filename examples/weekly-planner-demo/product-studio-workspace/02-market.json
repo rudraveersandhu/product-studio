@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "stage": "market",
+  "dependency_fingerprint": "e634428e4d659c6ed582b326cef5aa6fd4580e704c4a82b44ae2106753792407",
+  "readiness": "conditional",
+  "sources": [
+    {
+      "id": "DEMO",
+      "type": "synthetic",
+      "locator": "Fictional scenario described in brief.json and example README",
+      "date": "2026-12-17",
+      "note": "Authored example, not a real interview, research source or user decision."
+    }
+  ],
+  "risks": [
+    "No competitor research or actual demand measurement; compare real alternatives."
+  ],
+  "sections": {
+    "competitors": [
+      {
+        "id": "MK-001",
+        "statement": "Dedicated task managers are a plausible direct alternative.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "category": "direct",
+          "representative": "Generic task-list app; no specific vendor researched",
+          "pricing": "not verified",
+          "platform": "not verified",
+          "geography": "not verified",
+          "differentiator": "Tasks/deadlines",
+          "checked_date": "not researched"
+        }
+      },
+      {
+        "id": "MK-002",
+        "statement": "Calendars, spreadsheets and paper are indirect or manual alternatives.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "category": "indirect/manual",
+          "pricing": "unknown; user may already own tools",
+          "platform": "varies",
+          "checked_date": "not researched",
+          "differentiator": "Familiarity and low switching effort"
+        }
+      },
+      {
+        "id": "MK-003",
+        "statement": "Doing nothing is a substitute.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "category": "status quo",
+          "pricing": "no new spending assumed",
+          "risk": "No motivation to install another tool"
+        }
+      }
+    ],
+    "signals": [
+      {
+        "id": "MK-004",
+        "statement": "No actual demand or pain evidence is available.",
+        "kind": "unknown",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "sample_size": 0,
+          "window": "not run",
+          "research_needed": "Review dated product listings and conduct interviews; distinguish vendor claims from reviews."
+        }
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "MK-005",
+        "statement": "A narrowly scoped plan-review-reset loop might be easier than general task management.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "counterevidence": "Existing tools may already provide a weekly dashboard; verify through real product checks.",
+          "test": "Compare timed prototype tasks against users' current workflows."
+        }
+      }
+    ],
+    "research_gaps": [
+      {
+        "id": "MK-006",
+        "statement": "Competitor prices, market size and customer complaints are unknown.",
+        "kind": "unknown",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "question": "Show me the last time you planned your week. What tools, if any, did you use?",
+          "method": "Interview 10 people and review 3-5 real alternatives with dated primary sources."
+        }
+      }
+    ]
+  }
+}

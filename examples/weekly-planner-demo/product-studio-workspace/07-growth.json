@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "stage": "growth",
+  "dependency_fingerprint": "3ec2001f33a3c1668b3efa72effb390d5353833296efa6c1c61eea86db5dbf90",
+  "readiness": "conditional",
+  "sources": [
+    {
+      "id": "DEMO",
+      "type": "synthetic",
+      "locator": "Fictional scenario described in brief.json and example README",
+      "date": "2026-12-17",
+      "note": "Authored example, not a real interview, research source or user decision."
+    }
+  ],
+  "risks": [
+    "Acquisition and repeat use unmeasured; no outreach authorized."
+  ],
+  "sections": {
+    "funnel": [
+      {
+        "id": "M-001",
+        "statement": "Activation: new participants saving a first plan within 24 hours.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "denominator": "Participants starting prototype",
+          "observed_baseline": "unknown",
+          "target": "60% proposed",
+          "event": "first_plan_saved",
+          "window": "24h"
+        }
+      },
+      {
+        "id": "M-002",
+        "statement": "Retention: activated participants completing a review in the following 14 days.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "denominator": "Activated participants",
+          "observed_baseline": "unknown",
+          "target": "50% proposed",
+          "event": "weekly_review_completed",
+          "window": "14 days"
+        }
+      },
+      {
+        "id": "M-003",
+        "statement": "Revenue intent: participants expressing willingness to pay for archive.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "denominator": "Participants shown disclosed pricing",
+          "observed_baseline": "unknown",
+          "target": "5/20 proposed",
+          "event": "price_interest_recorded",
+          "window": "pilot session"
+        }
+      }
+    ],
+    "channels": [
+      {
+        "id": "GR-001",
+        "statement": "Start with opt-in freelancer communities and direct invitations.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "offer": "Free planning prototype",
+          "budget_usd": 50,
+          "audience_fit": "Hypothesis",
+          "experiment": "Recruit 20 volunteers with consent; stop after budget or two weeks",
+          "no_spam": true
+        }
+      },
+      {
+        "id": "GR-002",
+        "statement": "Test educational content showing weekly planning practice.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "budget_usd": 0,
+          "experiment": "Publish only with separate authorization; measure opt-in signups",
+          "stop_rule": "Pause after two weeks if no qualified participants."
+        }
+      }
+    ],
+    "retention": [
+      {
+        "id": "GR-003",
+        "statement": "Use the review/reset benefit, not notification pressure.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "loop": "Choose priorities → review outcomes → next-week reset",
+          "opt_in": "Reminder off by default; allow disable",
+          "churn_hypothesis": "Current tools are sufficient"
+        }
+      }
+    ],
+    "launch": [
+      {
+        "id": "GR-004",
+        "statement": "Plan a consent-based prototype pilot, not a public launch.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "stages": [
+            "Recruit",
+            "Run task test",
+            "Follow up at 14 days",
+            "Decide whether to revise"
+          ],
+          "owner": "Fictional founder",
+          "resource_limit": "USD 50 recruitment cap proposed",
+          "approval": "No outreach, deployment or spend authorized by this fixture."
+        }
+      }
+    ]
+  }
+}

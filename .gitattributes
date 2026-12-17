@@ -1,0 +1,8 @@
+# Fingerprints cover bytes, so keep serialized demo records stable on clone.
+* text=auto
+*.md text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.mp4 binary
+*.png binary

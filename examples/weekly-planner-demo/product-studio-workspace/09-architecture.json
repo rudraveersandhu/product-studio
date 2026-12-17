@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "stage": "architecture",
+  "dependency_fingerprint": "0c88ba2fffaf644491a4e5ba5b327741fd002cbb0fc16ed5a3f45a082feac95c",
+  "readiness": "conditional",
+  "sources": [
+    {
+      "id": "DEMO",
+      "type": "synthetic",
+      "locator": "Fictional scenario described in brief.json and example README",
+      "date": "2026-12-17",
+      "note": "Authored example, not a real interview, research source or user decision."
+    }
+  ],
+  "risks": [
+    "Prototype-only architecture; costs, compliance and device testing unverified."
+  ],
+  "sections": {
+    "system": [
+      {
+        "id": "A-001",
+        "statement": "Prototype local-first; only introduce an authenticated backend if sync or paid archive is validated.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "options": [
+            "Local-only app",
+            "Managed authenticated backend",
+            "Custom service"
+          ],
+          "proposed_stack": "Cross-platform mobile UI and local storage; backend choice deferred",
+          "diagram": "UI → application service → local repository; optional future sync via authenticated API",
+          "reason": "Avoid infrastructure before validating loop."
+        }
+      }
+    ],
+    "data_api": [
+      {
+        "id": "A-002",
+        "statement": "Use WeekPlan, Priority and Review entities with versioned local writes.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "entities": {
+            "WeekPlan": [
+              "week_start",
+              "id",
+              "version"
+            ],
+            "Priority": [
+              "id",
+              "plan_id",
+              "title",
+              "completed"
+            ],
+            "Review": [
+              "id",
+              "plan_id",
+              "carryover_ids"
+            ]
+          },
+          "permissions": "Local user only in prototype; future server validates ownership",
+          "future_api": [
+            "GET /weeks/{id}",
+            "PUT /weeks/{id} (idempotent, version checked)"
+          ],
+          "lifecycle": "Export and user-requested deletion; retention policy to verify"
+        }
+      }
+    ],
+    "nonfunctional": [
+      {
+        "id": "A-003",
+        "statement": "Do not request calendar/contact permissions; support offline use and accessible interaction.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "threat": "Accidental disclosure in logs and sync misconfiguration",
+          "security": "Minimize stored data; no secrets in repo",
+          "accessibility": "Screen reader, large text, contrast review",
+          "performance": "Proposed save <500ms locally on tested midrange device",
+          "recovery": "Draft on failure, clear sync conflict if added",
+          "compliance": "Verify current platform rules and privacy law before actual launch"
+        }
+      }
+    ],
+    "delivery": [
+      {
+        "id": "A-004",
+        "statement": "Proposed sequence is prototype and validation, F-001, F-002, then a pricing spike; actual estimates unverified.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "slices": [
+            {
+              "id": "T-001",
+              "feature": "F-001",
+              "acceptance": "persist and reopen plan"
+            },
+            {
+              "id": "T-002",
+              "feature": "F-002",
+              "acceptance": "manual carryover only"
+            },
+            {
+              "id": "T-003",
+              "feature": "F-003",
+              "acceptance": "entitlement and cancellation tests only after H-003"
+            }
+          ],
+          "estimates": "F-001 2-4 days; F-002 2-3 days; excludes research, testing and release",
+          "release": "No actual implementation authorized."
+        }
+      }
+    ],
+    "ai_controls": [
+      {
+        "id": "A-005",
+        "statement": "AI is deferred. If validated, use a bounded suggestion service with no external write tools.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "linked_feature": "F-004",
+          "evaluation": "30 synthetic tasks plus real consented cases after approval",
+          "guardrails": [
+            "No tools",
+            "Treat inputs as untrusted",
+            "Validate structured output",
+            "Require user acceptance",
+            "Abstain when uncertain"
+          ],
+          "data": "Minimal non-sensitive inputs; provider policy and consent to verify",
+          "budget": "Per-request token and monthly caps; measure actual model costs",
+          "fallback": "Manual plan editing"
+        }
+      }
+    ]
+  }
+}

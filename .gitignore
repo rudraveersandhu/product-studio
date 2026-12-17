@@ -1,0 +1,26 @@
+# Local and generated product artifacts (public demo fixture is intentionally tracked)
+product-studio-workspace/
+!examples/weekly-planner-demo/product-studio-workspace/
+!examples/weekly-planner-demo/product-studio-workspace/**
+# Credentials and machine-local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+.claude/local/
+.DS_Store
+.idea/
+.vscode/
+# Python and tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+build/
+dist/
+*.zip

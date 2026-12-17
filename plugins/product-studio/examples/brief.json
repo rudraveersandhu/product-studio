@@ -1,0 +1,10 @@
+{
+  "product_name": "Example Studio App",
+  "idea": "A mobile and AI-assisted personal planning tool that helps solo professionals plan their week.",
+  "product_types": ["mobile", "ai"],
+  "audience": "Candidate segment: solo professionals; not yet validated",
+  "geography": "India (hypothesis)",
+  "resources": "Solo developer; budget and timeline unknown",
+  "current_state": "Concept only",
+  "constraints": "Avoid collecting unnecessary sensitive data; pricing and integrations undecided"
+}

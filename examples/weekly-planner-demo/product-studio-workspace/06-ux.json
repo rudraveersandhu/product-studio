@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "stage": "ux",
+  "dependency_fingerprint": "e461734393a5a074ba2a0de29bf0ab28186f959c68038e2325a8c44ea1b240ad",
+  "readiness": "conditional",
+  "sources": [
+    {
+      "id": "DEMO",
+      "type": "synthetic",
+      "locator": "Fictional scenario described in brief.json and example README",
+      "date": "2026-12-17",
+      "note": "Authored example, not a real interview, research source or user decision."
+    }
+  ],
+  "risks": [
+    "Prototype and accessibility testing not run."
+  ],
+  "sections": {
+    "journeys": [
+      {
+        "id": "J-001",
+        "statement": "First-use planning: open app, select week, enter three priorities, save.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "persona": "Solo freelancer",
+          "trigger": "Start of week",
+          "feature_ids": [
+            "F-001"
+          ],
+          "screens": [
+            "S-001",
+            "S-002"
+          ],
+          "success": "M-001 first_plan_saved",
+          "failure": "Empty/invalid input",
+          "recovery": "Inline validation and preserved draft"
+        }
+      },
+      {
+        "id": "J-002",
+        "statement": "Review: open current plan, mark outcomes, choose unfinished items, confirm.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "persona": "Returning user",
+          "trigger": "End of week",
+          "feature_ids": [
+            "F-002"
+          ],
+          "screens": [
+            "S-001",
+            "S-003"
+          ],
+          "success": "M-002 weekly_review_completed",
+          "failure": "Conflicting carryover",
+          "recovery": "Preview, edit or cancel"
+        }
+      },
+      {
+        "id": "J-003",
+        "statement": "Archive preview and entitlement comparison appear only in a separate no-charge prototype.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "feature_ids": [
+            "F-003"
+          ],
+          "screens": [
+            "S-004"
+          ],
+          "success": "H-003 expressed willingness to pay",
+          "recovery": "Skip without losing free access"
+        }
+      }
+    ],
+    "screens": [
+      {
+        "id": "S-001",
+        "statement": "Home / current week",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "route": "/week",
+          "role": "individual",
+          "feature_ids": [
+            "F-001",
+            "F-002"
+          ],
+          "content": [
+            "week selector",
+            "priorities",
+            "review entry"
+          ],
+          "states": [
+            "empty",
+            "loading",
+            "offline",
+            "error",
+            "large text"
+          ],
+          "interactions": [
+            "create",
+            "edit",
+            "review"
+          ],
+          "accessibility": "Label controls and announce state changes"
+        }
+      },
+      {
+        "id": "S-002",
+        "statement": "Plan editor",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "route": "/week/edit",
+          "role": "individual",
+          "feature_ids": [
+            "F-001"
+          ],
+          "content": [
+            "three priority fields",
+            "save"
+          ],
+          "states": [
+            "validation error",
+            "draft",
+            "save failed"
+          ],
+          "accessibility": "Keyboard order and error announcements"
+        }
+      },
+      {
+        "id": "S-003",
+        "statement": "Weekly review",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "route": "/week/review",
+          "role": "individual",
+          "feature_ids": [
+            "F-002"
+          ],
+          "content": [
+            "completion status",
+            "carryover preview"
+          ],
+          "states": [
+            "empty review",
+            "conflict",
+            "cancel"
+          ],
+          "accessibility": "Do not encode completion in color alone"
+        }
+      },
+      {
+        "id": "S-004",
+        "statement": "Archive pricing prototype (not live billing)",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "route": "/archive/preview",
+          "feature_ids": [
+            "F-003"
+          ],
+          "states": [
+            "free",
+            "paid preview",
+            "skip"
+          ],
+          "accessibility": "Clear price, terms and cancellation text"
+        }
+      }
+    ],
+    "design_system": [
+      {
+        "id": "UX-001",
+        "statement": "Explore a warm editorial planner and a high-contrast utility planner; use the latter for a first prototype.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "options": [
+            "Warm editorial with cream surface",
+            "Utility with neutral white and blue accent"
+          ],
+          "tokens": {
+            "surface": "#FFFFFF",
+            "text": "#14213D",
+            "accent": "#2559AC",
+            "spacing_px": [
+              4,
+              8,
+              16,
+              24,
+              32
+            ]
+          },
+          "type": "System font; honor text scale",
+          "components": [
+            "Primary button",
+            "Priority field",
+            "Week selector",
+            "Review item"
+          ],
+          "validation": "Check contrast, keyboard navigation and screen-reader labels; tokens not externally audited."
+        }
+      }
+    ],
+    "prototype": [
+      {
+        "id": "UX-002",
+        "statement": "Prototype first-plan and weekly-review tasks without backend or live billing.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "tasks": [
+            "Create a plan in 3 minutes",
+            "Review and change carryover",
+            "Recover from invalid input"
+          ],
+          "usability_criteria": "At least 16/20 complete first task unassisted; no severe accessibility blocker",
+          "links": [
+            "J-001",
+            "J-002",
+            "H-001"
+          ]
+        }
+      }
+    ]
+  }
+}

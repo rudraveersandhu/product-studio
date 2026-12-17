@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "stage": "monetization",
+  "dependency_fingerprint": "c9c73e04737cdbde6e161303ad52c034198c0ab7bd8422b03378e1b08005e789",
+  "readiness": "conditional",
+  "sources": [
+    {
+      "id": "DEMO",
+      "type": "synthetic",
+      "locator": "Fictional scenario described in brief.json and example README",
+      "date": "2026-12-17",
+      "note": "Authored example, not a real interview, research source or user decision."
+    },
+    {
+      "id": "CALC",
+      "type": "calculation",
+      "locator": "economics-output.json, generated with the local economics helper",
+      "date": "2026-12-17",
+      "note": "Calculated from deliberately hypothetical inputs; no revenue observed."
+    }
+  ],
+  "risks": [
+    "Illustrative prices/costs; base scenario loses money and true fees/taxes unknown."
+  ],
+  "sections": {
+    "models": [
+      {
+        "id": "B-001",
+        "statement": "Test a USD 6/month paid archive subscription.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "buyer": "Individual",
+          "value_metric": "Archive access",
+          "friction": "Recurring commitment",
+          "risk": "Archive may not have repeated value"
+        }
+      },
+      {
+        "id": "B-002",
+        "statement": "Test a one-time USD 12 archive purchase.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "buyer": "Individual",
+          "value_metric": "Archive entitlement",
+          "friction": "Payment before repeated use",
+          "risk": "Weak ongoing support funding"
+        }
+      },
+      {
+        "id": "B-003",
+        "statement": "Usage-based AI credits could be evaluated later.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "buyer": "Optional AI users",
+          "value_metric": "Suggestions",
+          "price": "not established",
+          "friction": "Complexity and unpredictable spending",
+          "risk": "Cost variability; AI out of MVP"
+        }
+      }
+    ],
+    "packaging": [
+      {
+        "id": "B-004",
+        "statement": "Free includes the current and previous week; paid archive is a proposed expanded entitlement.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "free": [
+            "F-001",
+            "F-002",
+            "current + previous week"
+          ],
+          "paid": [
+            "F-003"
+          ],
+          "cancellation": "Retain data and allow export; confirm billing rules before launch",
+          "experiment": "Compare monthly vs one-time price disclosure in a prototype; no charge or deceptive checkout."
+        }
+      }
+    ],
+    "economics": [
+      {
+        "id": "B-005",
+        "statement": "The deterministic scenario calculator reports contribution and operating result; the base case remains loss-making.",
+        "kind": "derived",
+        "source_ids": [
+          "CALC"
+        ],
+        "confidence": "high",
+        "details": {
+          "formula": "Payers=active×conversion; net=revenue×(1-refunds); contribution=net−fees−variable costs; operating result=contribution−fixed−acquisition spend.",
+          "currency": "USD",
+          "period": "month",
+          "scenarios": {
+            "low": {
+              "inputs": {
+                "active_accounts": 300,
+                "paid_conversion": 0.02,
+                "revenue_per_payer": 6,
+                "refund_fraction": 0.04,
+                "fee_fraction": 0.15,
+                "variable_cost_per_active": 0.1,
+                "variable_cost_per_payer": 0.5,
+                "fixed_monthly_cost": 100,
+                "acquisition_monthly_cost": 50
+              },
+              "outputs": {
+                "expected_payers": 6.0,
+                "gross_monthly_revenue": 36.0,
+                "net_after_refunds": 34.56,
+                "fees": 5.18,
+                "contribution": -3.62,
+                "contribution_per_active": -0.01,
+                "operating_result": -153.62,
+                "break_even_active_accounts": null
+              }
+            },
+            "base": {
+              "inputs": {
+                "active_accounts": 1000,
+                "paid_conversion": 0.05,
+                "revenue_per_payer": 6,
+                "refund_fraction": 0.03,
+                "fee_fraction": 0.15,
+                "variable_cost_per_active": 0.1,
+                "variable_cost_per_payer": 0.5,
+                "fixed_monthly_cost": 100,
+                "acquisition_monthly_cost": 100
+              },
+              "outputs": {
+                "expected_payers": 50.0,
+                "gross_monthly_revenue": 300.0,
+                "net_after_refunds": 291.0,
+                "fees": 43.65,
+                "contribution": 122.35,
+                "contribution_per_active": 0.12,
+                "operating_result": -77.65,
+                "break_even_active_accounts": 1635
+              }
+            },
+            "high": {
+              "inputs": {
+                "active_accounts": 3000,
+                "paid_conversion": 0.08,
+                "revenue_per_payer": 6,
+                "refund_fraction": 0.02,
+                "fee_fraction": 0.15,
+                "variable_cost_per_active": 0.1,
+                "variable_cost_per_payer": 0.5,
+                "fixed_monthly_cost": 180,
+                "acquisition_monthly_cost": 150
+              },
+              "outputs": {
+                "expected_payers": 240.0,
+                "gross_monthly_revenue": 1440.0,
+                "net_after_refunds": 1411.2,
+                "fees": 211.68,
+                "contribution": 779.52,
+                "contribution_per_active": 0.26,
+                "operating_result": 449.52,
+                "break_even_active_accounts": 1271
+              }
+            }
+          },
+          "caveats": "Hypothetical monthly contribution only; payment fees after refunds, no taxes, capex, churn or cash timing; fixed spend and unit costs assumed constant at break-even. Not a forecast."
+        }
+      }
+    ],
+    "recommendation": [
+      {
+        "id": "B-006",
+        "statement": "Prefer testing the subscription hypothesis without implementing billing yet.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "rationale": "Matches potential repeated archive value; not proven",
+          "alternative": "One-time purchase",
+          "margin_risk": "Free-user costs can erase contribution",
+          "condition": "H-003 price test and policy check before F-003."
+        }
+      }
+    ]
+  }
+}

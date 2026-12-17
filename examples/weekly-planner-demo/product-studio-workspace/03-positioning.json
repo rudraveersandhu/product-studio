@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "stage": "positioning",
+  "dependency_fingerprint": "ccd19b01d02755222556530540066b7110880bfa185b19540658d918c466515d",
+  "readiness": "conditional",
+  "sources": [
+    {
+      "id": "DEMO",
+      "type": "synthetic",
+      "locator": "Fictional scenario described in brief.json and example README",
+      "date": "2026-12-17",
+      "note": "Authored example, not a real interview, research source or user decision."
+    }
+  ],
+  "risks": [
+    "Differentiation is unproven."
+  ],
+  "sections": {
+    "concepts": [
+      {
+        "id": "P-001",
+        "statement": "A focused weekly planning and review app.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "segment": "Solo freelancers",
+          "promise": "Choose a realistic week and close it deliberately",
+          "mechanism": "Three priorities plus guided review",
+          "effort": "low estimated",
+          "risk": "Weak differentiation"
+        }
+      },
+      {
+        "id": "P-002",
+        "statement": "A comprehensive task manager.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "segment": "Freelancers and teams",
+          "promise": "Track every task in one place",
+          "mechanism": "Projects, deadlines, collaboration",
+          "effort": "high estimated",
+          "risk": "Large scope and incumbents"
+        }
+      },
+      {
+        "id": "P-003",
+        "statement": "An AI-first scheduling copilot.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "segment": "Busy independent professionals",
+          "promise": "Suggest an improved plan",
+          "mechanism": "Optional model-generated suggestions",
+          "effort": "medium-high estimated",
+          "risk": "Cost, privacy and unverified demand"
+        }
+      }
+    ],
+    "comparison": [
+      {
+        "id": "P-004",
+        "statement": "The focused planner is the proposed leanest experiment, not a validated winner.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "criteria": {
+            "build_effort": "qualitative",
+            "repeat_value": "unknown",
+            "differentiation": "unknown",
+            "trust": "favor no external write access"
+          },
+          "counterevidence": "Interviewees may prefer an existing calendar; no data yet."
+        }
+      }
+    ],
+    "recommendation": [
+      {
+        "id": "P-005",
+        "statement": "Provisionally choose the focused weekly planner; defer other concepts.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "selected": "P-001",
+          "rejected": [
+            "P-002",
+            "P-003"
+          ],
+          "rationale": "Smallest test of the plan-review-reset hypothesis",
+          "condition": "Validate recurring pain and pilot retention before development expansion."
+        }
+      }
+    ],
+    "positioning": [
+      {
+        "id": "P-006",
+        "statement": "A lightweight weekly planning companion for freelancers who want a clearer week, rather than another full project-management tool.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "category": "Personal planning",
+          "reason_to_believe": "Prototype task success, still untested",
+          "anti_positioning": "Not a scheduler, team suite or autonomous assistant",
+          "message": "Choose your week, review it, reset."
+        }
+      }
+    ]
+  }
+}

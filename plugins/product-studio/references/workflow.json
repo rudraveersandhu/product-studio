@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "stages": [
+    {
+      "id": "discovery",
+      "title": "Product discovery",
+      "description": "Identify the problem, opportunity, target audience and constraints.",
+      "sections": {
+        "problem": "problem, current workaround, frequency and cost or consequence",
+        "segments": "candidate segments, jobs-to-be-done, buyer/user distinction and exclusion",
+        "constraints": "platform, geography, budget, time, skills, privacy, accessibility, existing product constraints",
+        "success": "north-star outcome, baseline if known, target and time window",
+        "assumptions": "riskiest assumptions, consequence if wrong and proposed test"
+      }
+    },
+    {
+      "id": "market",
+      "title": "Market and customer research",
+      "description": "Map alternatives, unmet needs and credible demand signals.",
+      "sections": {
+        "competitors": "direct, indirect, manual and do-nothing alternatives; segment, features, prices, platform, geography, checked date",
+        "signals": "observable demand and pain signals, sample and selection limitations",
+        "opportunities": "candidate underserved jobs and evidence against each",
+        "research_gaps": "unverified claims, search limitations, interview questions and research plan"
+      }
+    },
+    {
+      "id": "positioning",
+      "title": "Positioning and value proposition",
+      "description": "Choose among differentiated product concepts and articulate the offer.",
+      "sections": {
+        "concepts": "at least 2 distinct product directions with target, promise, value mechanism, alternatives, risk and cost",
+        "comparison": "decision criteria and trade-offs, including disconfirming evidence",
+        "recommendation": "proposed direction, rationale, rejected alternatives, unresolved conditions",
+        "positioning": "for whom, category, job, differentiated benefit, proof, message and anti-positioning"
+      }
+    },
+    {
+      "id": "features",
+      "title": "Feature architecture and prioritization",
+      "description": "Define a traceable feature set, MVP and roadmap.",
+      "sections": {
+        "features": "stable F-IDs, user story/job, outcome, evidence, dependencies, priority, effort, acceptance tests and exclusions",
+        "scoring": "RICE inputs/time window, confidence basis, units, score or unknown; must-have exceptions",
+        "mvp": "end-to-end core loop, included F-IDs, exclusions, cut line and release acceptance",
+        "roadmap": "post-MVP bets, dependency order, release criteria and sequencing"
+      }
+    },
+    {
+      "id": "monetization",
+      "title": "Monetization and unit economics",
+      "description": "Compare revenue models, pricing, packaging and financial drivers.",
+      "sections": {
+        "models": "at least 3 plausible models with buyer, value metric, price hypotheses, friction and risks",
+        "packaging": "free vs paid entitlements, limits, upgrade triggers, cancellation/refund and pricing experiments",
+        "economics": "currency, period, assumptions, scenario inputs and outputs, contribution, break-even and cash caveats",
+        "recommendation": "preferred model, rationale, alternatives, margin risks and willingness-to-pay tests"
+      }
+    },
+    {
+      "id": "ux",
+      "title": "UX and UI strategy",
+      "description": "Create information architecture, user flows, screen requirements and design language.",
+      "sections": {
+        "journeys": "J-IDs, persona, trigger, steps, F-IDs, success, failure, recovery and handoff",
+        "screens": "S-IDs, route/role, goal, content, interactions, states, F-IDs and accessibility",
+        "design_system": "visual direction options, tokens, typography, spacing, components, accessible contrast and original assets",
+        "prototype": "core flows to prototype, test tasks, usability criteria and design decision rationale"
+      }
+    },
+    {
+      "id": "growth",
+      "title": "Growth and go-to-market",
+      "description": "Define acquisition, activation, retention, monetization and experiment metrics.",
+      "sections": {
+        "funnel": "audience/channel, events, conversion denominators, windows and targets versus observed baseline",
+        "channels": "prioritized channels with offer, audience fit, cost hypothesis, experiment and stop rule",
+        "retention": "repeat-use loop, value triggers, consent, churn reasons and reactivation principles",
+        "launch": "prelaunch, launch and postlaunch milestones, owners, resource limits and measurement"
+      }
+    },
+    {
+      "id": "validation",
+      "title": "Product validation",
+      "description": "Convert assumptions into real-world research and go/no-go criteria.",
+      "sections": {
+        "hypotheses": "H-IDs, assumption, risk, linked feature/decision, test, sample and threshold",
+        "experiments": "recruitment, method, tasks, measurement, cost/time, bias and consent",
+        "results": "observed results with date/sample/source or explicit not-run status",
+        "decision_rules": "pass, revise, stop conditions; unresolved risks and next evidence required"
+      }
+    },
+    {
+      "id": "architecture",
+      "title": "Technical architecture",
+      "description": "Translate the approved scope into a feasible implementation blueprint.",
+      "sections": {
+        "system": "architecture options, selected boundaries, components, stack rationale and diagrams in text",
+        "data_api": "entities, permissions, lifecycle, API contracts, validation and integration boundaries",
+        "nonfunctional": "security, privacy, accessibility, performance, reliability, observability, recovery and compliance checks",
+        "delivery": "vertical slices, task dependencies, estimates/ranges, tests, spikes, migration and release criteria",
+        "ai_controls": "if AI product: model selection, evaluation, guardrails, costs, data handling, fallback and human approvals; otherwise not applicable with reason"
+      }
+    },
+    {
+      "id": "prd",
+      "title": "PRD and development handoff",
+      "description": "Compile a coherent build-ready or conditional requirements document.",
+      "sections": {
+        "summary": "vision, target segment, positioning, evidence status and objectives",
+        "requirements": "F-ID, user story, acceptance criteria, dependency, priority, screen/J-ID, owner and release",
+        "experience": "journeys/screens/design system, key states, accessibility and entitlements",
+        "business": "pricing, models, assumptions, metrics, launch and validation conditions",
+        "implementation": "architecture, interfaces, testing, risks, milestones and dependencies",
+        "traceability": "mapping from problem/evidence to features, screens, metrics, tests, approvals and unresolved decisions",
+        "readiness": "ready, conditional, or not-ready; reasons, blockers and exact next actions"
+      }
+    }
+  ],
+  "gates": {
+    "G1": {
+      "after": "positioning",
+      "title": "Product direction"
+    },
+    "G2": {
+      "after": "ux",
+      "title": "MVP, monetization and experience"
+    },
+    "G3": {
+      "after": "architecture",
+      "title": "Validation and technical readiness"
+    },
+    "G4": {
+      "after": "prd",
+      "title": "PRD handoff"
+    }
+  }
+}

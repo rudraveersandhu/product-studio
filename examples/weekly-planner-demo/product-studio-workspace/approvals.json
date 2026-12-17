@@ -1,0 +1,42 @@
+[
+  {
+    "gate": "G1",
+    "fingerprint": "a4b2c7780aa9170903036edd7d075febb411ceca0a2e539d92d53ff5c3806857",
+    "decision": "conditional",
+    "confirmation": "DEMO FIXTURE ONLY — simulated conditional approval of G1; no human approval claimed.",
+    "conditions": [
+      "Validate recurring pain and alternatives with real customer interviews."
+    ],
+    "recorded_at": "2026-12-17T06:39:51.845484+00:00"
+  },
+  {
+    "gate": "G2",
+    "fingerprint": "7b66e4ea9f84267fc03a0338af5550565f3731d666e2b3a09e9fd6711129014a",
+    "decision": "conditional",
+    "confirmation": "DEMO FIXTURE ONLY — simulated conditional approval of G2; no human approval claimed.",
+    "conditions": [
+      "Validate F-001/F-002 in a prototype; verify willingness to pay and platform billing before F-003."
+    ],
+    "recorded_at": "2026-12-17T06:39:51.859126+00:00"
+  },
+  {
+    "gate": "G3",
+    "fingerprint": "4494310c83d2366811c1d0e2f7b8fc6ff3ac0015e91698cc83d3018160b3cbc1",
+    "decision": "conditional",
+    "confirmation": "DEMO FIXTURE ONLY — simulated conditional approval of G3; no human approval claimed.",
+    "conditions": [
+      "All tests not run; no market, technical, policy or operational readiness established."
+    ],
+    "recorded_at": "2026-12-17T06:39:51.883613+00:00"
+  },
+  {
+    "gate": "G4",
+    "fingerprint": "4cce315f53b979da01398a910f07b34d1b5c0dbda8cce556036b2e46ae5bb4bd",
+    "decision": "conditional",
+    "confirmation": "DEMO FIXTURE ONLY — simulated conditional approval of G4; no human approval claimed.",
+    "conditions": [
+      "Fictional PRD review only. Do not develop, publish, spend or launch based on this fixture."
+    ],
+    "recorded_at": "2026-12-17T06:39:51.908536+00:00"
+  }
+]

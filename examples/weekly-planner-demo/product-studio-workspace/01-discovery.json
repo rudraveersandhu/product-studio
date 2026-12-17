@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "stage": "discovery",
+  "dependency_fingerprint": "58ba719d0cdb4de38d7dc5d97824af655ee1d4d589faaaed7d8f1e6e09d78577",
+  "readiness": "conditional",
+  "sources": [
+    {
+      "id": "DEMO",
+      "type": "synthetic",
+      "locator": "Fictional scenario described in brief.json and example README",
+      "date": "2026-12-17",
+      "note": "Authored example, not a real interview, research source or user decision."
+    }
+  ],
+  "risks": [
+    "No founder input or customer pain evidence in this fictional scenario."
+  ],
+  "sections": {
+    "problem": [
+      {
+        "id": "D-001",
+        "statement": "Independent professionals may lose time switching between task lists, calendars and notes.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "workaround": "Existing task tools, a notes document or paper",
+          "frequency": "unknown; hypothesize weekly",
+          "consequence": "Potentially unclear priorities; time lost not measured",
+          "research": "Ask about the most recent weekly planning session."
+        }
+      }
+    ],
+    "segments": [
+      {
+        "id": "D-002",
+        "statement": "Solo freelancers with several concurrent projects are the candidate beachhead.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "buyer": "Individual freelancer",
+          "user": "Same individual",
+          "job": "When a new week starts, choose a realistic set of outcomes",
+          "exclusion": "Teams, regulated workloads and enterprise buyers"
+        }
+      },
+      {
+        "id": "D-003",
+        "statement": "Independent consultants are a secondary candidate segment.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "buyer": "Consultant",
+          "user": "Consultant",
+          "job": "Review client deliverables",
+          "exclusion": "Shared account workflows"
+        }
+      }
+    ],
+    "constraints": [
+      {
+        "id": "D-004",
+        "statement": "The scenario has one developer and a six-week prototype window.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "budget": "USD 1,000 learning budget (fictional)",
+          "platform": "mobile-first; lightweight backend only if needed",
+          "privacy": "No contact/calendar permissions",
+          "accessibility": "Screen reader and large text support",
+          "geography": "Unspecified English-language market"
+        }
+      }
+    ],
+    "success": [
+      {
+        "id": "D-005",
+        "statement": "Measure the percentage of new users who save a first weekly plan within 24 hours.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "metric_id": "M-001",
+          "baseline": "unknown",
+          "target": "60% of 20 recruited usability participants; proposed decision threshold",
+          "time_window": "24 hours after first access",
+          "denominator": "Participants who start the prototype"
+        }
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "D-006",
+        "statement": "Weekly planning is frequent and important enough to motivate repeat use.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "test": "10 contextual interviews, then 20-person prototype pilot",
+          "risk": "If planning is already solved, stop or reposition"
+        }
+      }
+    ]
+  }
+}

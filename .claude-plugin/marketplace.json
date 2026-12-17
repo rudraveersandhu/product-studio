@@ -1,0 +1,14 @@
+{
+  "name": "product-studio-marketplace",
+  "description": "Independent open-source product planning tools for Claude Code.",
+  "owner": {
+    "name": "Rudraveer Singh Sandhu"
+  },
+  "plugins": [
+    {
+      "name": "product-studio",
+      "source": "./plugins/product-studio",
+      "description": "Evidence-led digital product discovery, strategy, design, monetization, validation and PRD workflow with approval gates."
+    }
+  ]
+}

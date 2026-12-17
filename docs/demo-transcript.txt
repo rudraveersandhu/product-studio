@@ -1,0 +1,137 @@
+Actual local Python CLI output; fictional example only.
+
+$ python3 plugins/product-studio/scripts/studio.py --root examples/weekly-planner-demo status
+01 discovery: checked
+02 market: checked
+03 positioning: checked
+  G1: conditional
+  Conditions: Validate recurring pain and alternatives with real customer interviews.
+04 features: checked
+05 monetization: checked
+06 ux: checked
+  G2: conditional
+  Conditions: Validate F-001/F-002 in a prototype; verify willingness to pay and platform billing before F-003.
+07 growth: checked
+08 validation: checked
+09 architecture: checked
+  G3: conditional
+  Conditions: All tests not run; no market, technical, policy or operational readiness established.
+10 prd: checked
+  G4: conditional
+  Conditions: Fictional PRD review only. Do not develop, publish, spend or launch based on this fixture.
+All stages and gates recorded; review conditions before implementation.
+[exit=0]
+
+$ python3 plugins/product-studio/scripts/studio.py --root examples/weekly-planner-demo gate G4
+G4: PRD handoff
+Fingerprint: 4cce315f53b979da01398a910f07b34d1b5c0dbda8cce556036b2e46ae5bb4bd
+Conditional stages: discovery, market, positioning, features, monetization, ux, growth, validation, architecture, prd
+Existing approval: conditional
+Conditions: Fictional PRD review only. Do not develop, publish, spend or launch based on this fixture.
+[exit=0]
+
+$ python3 plugins/product-studio/scripts/studio.py --root examples/weekly-planner-demo check prd
+Structural check passed: prd
+[exit=0]
+
+$ python3 plugins/product-studio/scripts/economics.py examples/weekly-planner-demo/product-studio-workspace/economics-input.json
+{
+  "currency": "USD",
+  "period": "month",
+  "assumptions": [
+    "All account counts, conversion, price, refunds, fees and costs are invented scenario inputs.",
+    "Monthly active accounts include free users. No churn, tax, cash timing, or capital expenditure are modeled."
+  ],
+  "scenarios": {
+    "low": {
+      "inputs": {
+        "active_accounts": 300,
+        "paid_conversion": 0.02,
+        "revenue_per_payer": 6,
+        "refund_fraction": 0.04,
+        "fee_fraction": 0.15,
+        "variable_cost_per_active": 0.1,
+        "variable_cost_per_payer": 0.5,
+        "fixed_monthly_cost": 100,
+        "acquisition_monthly_cost": 50
+      },
+      "outputs": {
+        "expected_payers": 6.0,
+        "gross_monthly_revenue": 36.0,
+        "net_after_refunds": 34.56,
+        "fees": 5.18,
+        "contribution": -3.62,
+        "contribution_per_active": -0.01,
+        "operating_result": -153.62,
+        "break_even_active_accounts": null
+      }
+    },
+    "base": {
+      "inputs": {
+        "active_accounts": 1000,
+        "paid_conversion": 0.05,
+        "revenue_per_payer": 6,
+        "refund_fraction": 0.03,
+        "fee_fraction": 0.15,
+        "variable_cost_per_active": 0.1,
+        "variable_cost_per_payer": 0.5,
+        "fixed_monthly_cost": 100,
+        "acquisition_monthly_cost": 100
+      },
+      "outputs": {
+        "expected_payers": 50.0,
+        "gross_monthly_revenue": 300.0,
+        "net_after_refunds": 291.0,
+        "fees": 43.65,
+        "contribution": 122.35,
+        "contribution_per_active": 0.12,
+        "operating_result": -77.65,
+        "break_even_active_accounts": 1635
+      }
+    },
+    "high": {
+      "inputs": {
+        "active_accounts": 3000,
+        "paid_conversion": 0.08,
+        "revenue_per_payer": 6,
+        "refund_fraction": 0.02,
+        "fee_fraction": 0.15,
+        "variable_cost_per_active": 0.1,
+        "variable_cost_per_payer": 0.5,
+        "fixed_monthly_cost": 180,
+        "acquisition_monthly_cost": 150
+      },
+      "outputs": {
+        "expected_payers": 240.0,
+        "gross_monthly_revenue": 1440.0,
+        "net_after_refunds": 1411.2,
+        "fees": 211.68,
+        "contribution": 779.52,
+        "contribution_per_active": 0.26,
+        "operating_result": 449.52,
+        "break_even_active_accounts": 1271
+      }
+    }
+  },
+  "limitations": "Expected fractional payers; fees applied after refunds; taxes, startup capex, financing, churn and cash timing not separately modeled. Include appropriate expenses in inputs or model separately. Break-even assumes constant conversion, unit costs, and monthly acquisition spend. Not a forecast."
+}
+[exit=0]
+
+A disposable copy of the demo was edited: 01-discovery.md.
+
+$ python3 plugins/product-studio/scripts/studio.py --root <disposable-copy> status
+01 discovery: checked
+02 market: incomplete/stale — Stale upstream inputs; review and refresh stage.
+03 positioning: blocked (existing)
+04 features: blocked (existing)
+05 monetization: blocked (existing)
+06 ux: blocked (existing)
+07 growth: blocked (existing)
+08 validation: blocked (existing)
+09 architecture: blocked (existing)
+10 prd: blocked (existing)
+[exit=0]
+
+$ python3 plugins/product-studio/scripts/studio.py --root <disposable-copy> check prd
+Error: Stale upstream inputs; review and refresh stage.
+[exit=1]

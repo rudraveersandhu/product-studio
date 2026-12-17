@@ -1,0 +1,42 @@
+{
+  "currency": "USD",
+  "assumptions": [
+    "All account counts, conversion, price, refunds, fees and costs are invented scenario inputs.",
+    "Monthly active accounts include free users. No churn, tax, cash timing, or capital expenditure are modeled."
+  ],
+  "scenarios": {
+    "low": {
+      "active_accounts": 300,
+      "paid_conversion": 0.02,
+      "revenue_per_payer": 6,
+      "refund_fraction": 0.04,
+      "fee_fraction": 0.15,
+      "variable_cost_per_active": 0.1,
+      "variable_cost_per_payer": 0.5,
+      "fixed_monthly_cost": 100,
+      "acquisition_monthly_cost": 50
+    },
+    "base": {
+      "active_accounts": 1000,
+      "paid_conversion": 0.05,
+      "revenue_per_payer": 6,
+      "refund_fraction": 0.03,
+      "fee_fraction": 0.15,
+      "variable_cost_per_active": 0.1,
+      "variable_cost_per_payer": 0.5,
+      "fixed_monthly_cost": 100,
+      "acquisition_monthly_cost": 100
+    },
+    "high": {
+      "active_accounts": 3000,
+      "paid_conversion": 0.08,
+      "revenue_per_payer": 6,
+      "refund_fraction": 0.02,
+      "fee_fraction": 0.15,
+      "variable_cost_per_active": 0.1,
+      "variable_cost_per_payer": 0.5,
+      "fixed_monthly_cost": 180,
+      "acquisition_monthly_cost": 150
+    }
+  }
+}

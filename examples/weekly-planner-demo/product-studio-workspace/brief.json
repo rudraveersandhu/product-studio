@@ -1,0 +1,14 @@
+{
+  "product_name": "Weekly Planner (fictional demo)",
+  "idea": "A mobile-first weekly planner for independent professionals, with optional AI suggestions after the core workflow proves valuable.",
+  "product_types": [
+    "mobile",
+    "saas",
+    "ai"
+  ],
+  "audience": "Hypothesis: solo freelancers who plan work in several places.",
+  "geography": "Illustrative English-language online launch; no country selected.",
+  "resources": "Fictional constraint: one developer, six weeks for a prototype and USD 1,000 for learning experiments; actual costs unknown.",
+  "current_state": "Fictional concept only; no product, customer interviews or revenue.",
+  "constraints": "No calendar write permissions, sensitive uploaded documents, team administration or autonomous AI actions in MVP. All assumptions need real review."
+}

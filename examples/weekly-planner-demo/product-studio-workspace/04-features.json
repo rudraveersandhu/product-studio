@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "stage": "features",
+  "dependency_fingerprint": "3fab01ec21ae5d0869433e8ed82471c9e20050e7d37cd6829dabfd5670fe2466",
+  "readiness": "conditional",
+  "sources": [
+    {
+      "id": "DEMO",
+      "type": "synthetic",
+      "locator": "Fictional scenario described in brief.json and example README",
+      "date": "2026-12-17",
+      "note": "Authored example, not a real interview, research source or user decision."
+    }
+  ],
+  "risks": [
+    "Reach and effort are estimates; MVP value not established."
+  ],
+  "sections": {
+    "features": [
+      {
+        "id": "F-001",
+        "statement": "Create and edit a weekly plan in under three minutes.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "priority": "must",
+          "story": "As a freelancer, I can define three weekly priorities.",
+          "job": "Start the week with clarity",
+          "outcome": "first_plan_saved",
+          "evidence_ids": [
+            "D-001",
+            "H-001"
+          ],
+          "dependencies": [],
+          "effort": "2-4 developer days (estimate)",
+          "acceptance": [
+            "Given an empty week, when I add a priority and save, then it appears on the selected week.",
+            "Given an existing plan, changes persist after reopening; duplicate submission does not create a second plan."
+          ],
+          "exclusions": [
+            "Calendar sync"
+          ],
+          "release": "MVP"
+        }
+      },
+      {
+        "id": "F-002",
+        "statement": "Complete a weekly review and carry unfinished tasks into the next week manually.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "priority": "must",
+          "story": "As a freelancer, I can close my week and choose what carries forward.",
+          "job": "Reflect and reset",
+          "outcome": "weekly_review_completed",
+          "evidence_ids": [
+            "D-001",
+            "H-002"
+          ],
+          "dependencies": [
+            "F-001"
+          ],
+          "effort": "2-3 developer days (estimate)",
+          "acceptance": [
+            "Review records completed and unfinished items.",
+            "No unfinished item carries over without a deliberate selection."
+          ],
+          "exclusions": [
+            "Automatic task scheduling"
+          ],
+          "release": "MVP"
+        }
+      },
+      {
+        "id": "F-003",
+        "statement": "Try an optional paid archive of previous weekly plans.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "priority": "should",
+          "story": "As a repeat user, I want access to a longer review history.",
+          "job": "Reflect over time",
+          "outcome": "paid_trial_started",
+          "evidence_ids": [
+            "H-003"
+          ],
+          "dependencies": [
+            "F-001",
+            "F-002"
+          ],
+          "effort": "4-6 developer days plus billing validation (estimate)",
+          "acceptance": [
+            "Free users can view the current and previous week.",
+            "Paid entitlement unlocks older plans; cancellation never deletes historical data.",
+            "No billing launch until the actual platform policy and entitlement tests pass."
+          ],
+          "exclusions": [
+            "Advertising",
+            "AI credits"
+          ],
+          "release": "after price test"
+        }
+      },
+      {
+        "id": "F-004",
+        "statement": "Offer optional AI suggestions without autonomous scheduling.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "priority": "not-now",
+          "story": "As a user, I may ask for an alternative weekly structure.",
+          "job": "Reduce planning friction",
+          "outcome": "suggestion_accepted",
+          "evidence_ids": [
+            "H-004"
+          ],
+          "dependencies": [
+            "F-001",
+            "F-002",
+            "H-004"
+          ],
+          "effort": "unknown; technical spike required",
+          "acceptance": [
+            "Suggestion is labeled AI-generated; user must review and accept/edit.",
+            "Untrusted text cannot trigger tools, billing or calendar writes."
+          ],
+          "exclusions": [
+            "Autonomous actions",
+            "Calendar writes"
+          ],
+          "release": "post-MVP only"
+        }
+      }
+    ],
+    "scoring": [
+      {
+        "id": "R-001",
+        "statement": "Do not publish RICE rankings without consistent reach, impact, confidence and effort data.",
+        "kind": "unknown",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "formula": "reach × impact × confidence / effort",
+          "reach_window": "30 days",
+          "effort_unit": "developer days",
+          "values": {
+            "F-001": "unknown",
+            "F-002": "unknown",
+            "F-003": "unknown",
+            "F-004": "unknown"
+          },
+          "must_exception": "F-001 and F-002 form the minimum end-to-end loop."
+        }
+      }
+    ],
+    "mvp": [
+      {
+        "id": "R-002",
+        "statement": "MVP = create weekly plan and perform review; price test is a follow-up.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "included": [
+            "F-001",
+            "F-002"
+          ],
+          "excluded": [
+            "F-003",
+            "F-004",
+            "team accounts",
+            "calendar integration"
+          ],
+          "release_acceptance": "Both core tasks work offline and satisfy feature acceptance tests; validation remains a pre-build condition."
+        }
+      }
+    ],
+    "roadmap": [
+      {
+        "id": "R-003",
+        "statement": "Prototype first; consider paid archive after price evidence and AI only once core retention succeeds.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "phases": [
+            {
+              "phase": "prototype",
+              "features": [
+                "F-001",
+                "F-002"
+              ]
+            },
+            {
+              "phase": "pricing test",
+              "features": [
+                "F-003"
+              ]
+            },
+            {
+              "phase": "technical spike",
+              "features": [
+                "F-004"
+              ]
+            }
+          ],
+          "gate": "Pass H-001 and H-002 before expanding."
+        }
+      }
+    ]
+  }
+}

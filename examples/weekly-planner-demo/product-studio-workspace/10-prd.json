@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "stage": "prd",
+  "dependency_fingerprint": "44d11b2cd5137a87bf0dea8c544e1565d966f0f03b3f77e7fb924d57367472d7",
+  "readiness": "conditional",
+  "sources": [
+    {
+      "id": "DEMO",
+      "type": "synthetic",
+      "locator": "Fictional scenario described in brief.json and example README",
+      "date": "2026-12-17",
+      "note": "Authored example, not a real interview, research source or user decision."
+    }
+  ],
+  "risks": [
+    "Conditional example document; no actual implementation or launch approval."
+  ],
+  "sections": {
+    "summary": [
+      {
+        "id": "PR-001",
+        "statement": "A focused planning companion for solo freelancers; conditional draft only.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "goal": "Reduce planning overhead and increase review completion",
+          "segment": "D-002",
+          "positioning": "P-006",
+          "objective_metrics": [
+            "M-001",
+            "M-002"
+          ],
+          "evidence_status": "No real validation; all planning assumptions hypothetical."
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "id": "F-001",
+        "statement": "Create and edit a weekly plan in under three minutes.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "story": "As a freelancer, I can define three weekly priorities.",
+          "acceptance": [
+            "Given an empty week, when I add a priority and save, then it appears on the selected week.",
+            "Given an existing plan, changes persist after reopening; duplicate submission does not create a second plan."
+          ],
+          "priority": "must",
+          "dependencies": [],
+          "release": "MVP",
+          "journey_ids": [
+            "J-001"
+          ],
+          "screen_ids": [
+            "S-001",
+            "S-002"
+          ],
+          "owner": "Fictional founder/developer",
+          "evidence_ids": [
+            "D-001",
+            "H-001"
+          ]
+        }
+      },
+      {
+        "id": "F-002",
+        "statement": "Complete a weekly review and carry unfinished tasks into the next week manually.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "story": "As a freelancer, I can close my week and choose what carries forward.",
+          "acceptance": [
+            "Review records completed and unfinished items.",
+            "No unfinished item carries over without a deliberate selection."
+          ],
+          "priority": "must",
+          "dependencies": [
+            "F-001"
+          ],
+          "release": "MVP",
+          "journey_ids": [
+            "J-002"
+          ],
+          "screen_ids": [
+            "S-003"
+          ],
+          "owner": "Fictional founder/developer",
+          "evidence_ids": [
+            "D-001",
+            "H-002"
+          ]
+        }
+      },
+      {
+        "id": "F-003",
+        "statement": "Try an optional paid archive of previous weekly plans.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "story": "As a repeat user, I want access to a longer review history.",
+          "acceptance": [
+            "Free users can view the current and previous week.",
+            "Paid entitlement unlocks older plans; cancellation never deletes historical data.",
+            "No billing launch until the actual platform policy and entitlement tests pass."
+          ],
+          "priority": "should",
+          "dependencies": [
+            "F-001",
+            "F-002"
+          ],
+          "release": "after price test",
+          "journey_ids": [
+            "J-003"
+          ],
+          "screen_ids": [
+            "S-004"
+          ],
+          "owner": "Fictional founder/developer",
+          "evidence_ids": [
+            "H-003"
+          ]
+        }
+      },
+      {
+        "id": "F-004",
+        "statement": "Offer optional AI suggestions without autonomous scheduling.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "story": "As a user, I may ask for an alternative weekly structure.",
+          "acceptance": [
+            "Suggestion is labeled AI-generated; user must review and accept/edit.",
+            "Untrusted text cannot trigger tools, billing or calendar writes."
+          ],
+          "priority": "not-now",
+          "dependencies": [
+            "F-001",
+            "F-002",
+            "H-004"
+          ],
+          "release": "post-MVP only",
+          "journey_ids": [],
+          "screen_ids": [],
+          "owner": "Fictional founder/developer",
+          "evidence_ids": [
+            "H-004"
+          ]
+        }
+      }
+    ],
+    "experience": [
+      {
+        "id": "PR-002",
+        "statement": "Ship only the plan and review journeys if research supports the core loop.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "journeys": [
+            "J-001",
+            "J-002"
+          ],
+          "screens": [
+            "S-001",
+            "S-002",
+            "S-003"
+          ],
+          "design_system": "UX-001",
+          "states": [
+            "empty",
+            "offline",
+            "validation",
+            "review recovery"
+          ],
+          "entitlements": "B-004; archive preview outside MVP",
+          "accessibility": "Large text, contrast, screen-reader and focus tests"
+        }
+      }
+    ],
+    "business": [
+      {
+        "id": "PR-003",
+        "statement": "USD 6/month archive is a price hypothesis, not an approved launch model.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "pricing": "B-001/B-004",
+          "economics": "B-005",
+          "metrics": [
+            "M-001",
+            "M-002",
+            "M-003"
+          ],
+          "launch": "GR-004",
+          "validation": [
+            "H-001",
+            "H-002",
+            "H-003"
+          ]
+        }
+      }
+    ],
+    "implementation": [
+      {
+        "id": "PR-004",
+        "statement": "Use the local-first proposal and ordered vertical slices after validation.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "system": "A-001",
+          "data_api": "A-002",
+          "security": "A-003",
+          "slices": [
+            "T-001",
+            "T-002",
+            "T-003"
+          ],
+          "ai": "A-005 deferred",
+          "risks": "No customer evidence and unknown actual costs",
+          "no_go": "Do not start development or deployment from sample approval."
+        }
+      }
+    ],
+    "traceability": [
+      {
+        "id": "PR-005",
+        "statement": "Trace the problem and hypotheses to features, screens, metrics and tests.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "mapping": [
+            {
+              "problem": "D-001",
+              "hypothesis": "H-001",
+              "feature": "F-001",
+              "screens": [
+                "S-001",
+                "S-002"
+              ],
+              "metric": "M-001",
+              "test": "T-001"
+            },
+            {
+              "problem": "D-001",
+              "hypothesis": "H-002",
+              "feature": "F-002",
+              "screens": [
+                "S-003"
+              ],
+              "metric": "M-002",
+              "test": "T-002"
+            },
+            {
+              "hypothesis": "H-003",
+              "feature": "F-003",
+              "screens": [
+                "S-004"
+              ],
+              "metric": "M-003",
+              "test": "T-003"
+            },
+            {
+              "hypothesis": "H-004",
+              "feature": "F-004",
+              "test": "A-005 eval; deferred"
+            }
+          ],
+          "approvals": "G1–G4 example-only conditional records; review approvals.json"
+        }
+      }
+    ],
+    "readiness": [
+      {
+        "id": "PR-006",
+        "statement": "Conditional handoff; no market validation and no implementation authorized.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "status": "conditional",
+          "blockers": [
+            "Conduct interviews and prototype pilot",
+            "Verify actual billing and privacy requirements",
+            "Reassess unit costs",
+            "Confirm build scope after test results"
+          ],
+          "next_actions": [
+            "Obtain real consent and run V-001",
+            "Review G1-G4 with the actual founder in a new workspace"
+          ],
+          "excluded": [
+            "Calendar writes",
+            "Team accounts",
+            "Live billing",
+            "AI suggestions in MVP"
+          ]
+        }
+      }
+    ]
+  }
+}

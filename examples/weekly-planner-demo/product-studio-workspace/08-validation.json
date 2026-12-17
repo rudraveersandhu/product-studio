@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "stage": "validation",
+  "dependency_fingerprint": "c2363ff0539830a086f3af4234201194ca77f35da8fcce88267b71bf43bd516f",
+  "readiness": "conditional",
+  "sources": [
+    {
+      "id": "DEMO",
+      "type": "synthetic",
+      "locator": "Fictional scenario described in brief.json and example README",
+      "date": "2026-12-17",
+      "note": "Authored example, not a real interview, research source or user decision."
+    }
+  ],
+  "risks": [
+    "All experiments not run; real-world validation pending."
+  ],
+  "sections": {
+    "hypotheses": [
+      {
+        "id": "H-001",
+        "statement": "Users can create a useful weekly plan without assistance.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "risk": "Usability and desirability",
+          "features": [
+            "F-001"
+          ],
+          "method": "20-person prototype pilot",
+          "threshold": "16/20 complete in 3 min; 60% save within 24h"
+        }
+      },
+      {
+        "id": "H-002",
+        "statement": "The review provides repeat value.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "risk": "Retention",
+          "features": [
+            "F-002"
+          ],
+          "method": "14-day pilot follow-up",
+          "threshold": "At least 50% of activated participants complete a review"
+        }
+      },
+      {
+        "id": "H-003",
+        "statement": "A paid archive is valuable enough to pay for.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "risk": "Viability",
+          "features": [
+            "F-003"
+          ],
+          "method": "Disclosed price test; record stated intent, not purchases",
+          "threshold": "5/20 willing to pay; then real payment evidence in separately authorized pilot"
+        }
+      },
+      {
+        "id": "H-004",
+        "statement": "AI suggestions save time without creating new trust or cost risks.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "risk": "Feasibility",
+          "features": [
+            "F-004"
+          ],
+          "method": "Optional 30 synthetic task evals only after core pilot",
+          "threshold": "90% safe, useful suggestions; no unauthorized actions"
+        }
+      }
+    ],
+    "experiments": [
+      {
+        "id": "V-001",
+        "statement": "Interview 10 people before recruiting 20 prototype participants.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "recruitment": "Opt-in, avoid solely friends or team members",
+          "bias": "Convenience sample; results not generalizable",
+          "consent": "Explain prototype and retention policy; no PII in public reports",
+          "cost_time": "2 weeks; 50 USD proposed",
+          "metrics": [
+            "H-001",
+            "H-002",
+            "H-003"
+          ]
+        }
+      }
+    ],
+    "results": [
+      {
+        "id": "V-002",
+        "statement": "Not run: no customer interviews, usage data, price intent, AI evaluations or revenue.",
+        "kind": "synthetic",
+        "source_ids": [
+          "DEMO"
+        ],
+        "confidence": "low",
+        "details": {
+          "status": "not-run",
+          "observed_sample": 0,
+          "observed_results": [],
+          "note": "No simulated customer is counted as evidence."
+        }
+      }
+    ],
+    "decision_rules": [
+      {
+        "id": "V-003",
+        "statement": "Pass only the specific experiment threshold; revise if usability fails; stop if interviews indicate no frequent pain.",
+        "kind": "hypothesis",
+        "source_ids": [],
+        "confidence": "low",
+        "details": {
+          "pass_criteria": "Review H-001/H-002 thresholds and qualitative feedback",
+          "revise": "Investigate barriers and rerun",
+          "stop": "No meaningful pain or repeat value",
+          "blocked": [
+            "Public launch",
+            "Billing",
+            "AI implementation",
+            "Production build"
+          ],
+          "next_action": "Get authorization and conduct genuine interviews."
+        }
+      }
+    ]
+  }
+}

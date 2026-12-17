@@ -1,0 +1,9 @@
+{
+  "currency": "INR",
+  "assumptions": ["Entire example is hypothetical, not a forecast.", "Revenue per payer is monthly before refunds and fees; variable active cost includes free users."],
+  "scenarios": {
+    "low": {"active_accounts":1000,"paid_conversion":0.02,"revenue_per_payer":199,"refund_fraction":0.03,"fee_fraction":0.15,"variable_cost_per_active":2,"variable_cost_per_payer":35,"fixed_monthly_cost":5000,"acquisition_monthly_cost":3000},
+    "base": {"active_accounts":5000,"paid_conversion":0.05,"revenue_per_payer":299,"refund_fraction":0.02,"fee_fraction":0.15,"variable_cost_per_active":2,"variable_cost_per_payer":35,"fixed_monthly_cost":5000,"acquisition_monthly_cost":8000},
+    "high": {"active_accounts":10000,"paid_conversion":0.08,"revenue_per_payer":299,"refund_fraction":0.015,"fee_fraction":0.15,"variable_cost_per_active":2,"variable_cost_per_payer":35,"fixed_monthly_cost":7000,"acquisition_monthly_cost":15000}
+  }
+}
